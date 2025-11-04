@@ -1,0 +1,13 @@
+session_name: default
+windows:
+  - window_name: abl1
+    layout: even-vertical
+    shell_command_before:
+      - source ~/.bashrc
+    panes:
+      - shell_command:
+        - for param in 7 13; do bash script/single.sh 0, $param; done
+        - for param in 7 13; do bash script/ddp_qlora.sh 0,1 $param; done
+        - for param in 7 13 30 65; do bash script/fsdp_qlora.sh 0,1 $param; done
+        - for param in 7 13; do bash script/ddp_qlora.sh 6,7 $param; done
+        - for param in 7 13 30 65; do bash script/fsdp_qlora.sh 6,7 $param; done
